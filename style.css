@@ -174,17 +174,31 @@ details p { margin: 8px 0 0; color: var(--muted); }
   overflow: hidden;
   background: #cfe6ee;
   box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  
+  /* NEW: Prevent mobile scrolling/zooming while playing */
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* Fullscreen adjustments */
 .stage:fullscreen {
   width: 100vw;
   height: 100vh;
+  height: 100dvh; 
   border-radius: 0;
   max-width: none;
   max-height: none;
   margin: 0;
   padding: 0;
+}
+
+/* iOS Safari specific fullscreen fallback */
+.stage:-webkit-full-screen {
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
 }
 
 .stage canvas {
@@ -193,9 +207,10 @@ details p { margin: 8px 0 0; color: var(--muted); }
   height: 100%;
   position: absolute;
   inset: 0;
+  touch-action: none;
 }
 
-/* HUD FIX: Making it wrap and sit properly on top of canvas */
+/* HUD FIX */
 .hud {
   position: absolute;
   top: 0; left: 0; right: 0;
@@ -239,15 +254,15 @@ details p { margin: 8px 0 0; color: var(--muted); }
   width: 0%; transition: width 0.3s ease;
 }
 
-/* QCard Fix: Move to bottom center, heavy transparency */
+/* QCard Fix: Bottom Center, Transparent */
 .qcard {
   position: absolute;
-  bottom: 20px; /* Positioned at the bottom */
+  bottom: 20px; 
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 24px);
   max-width: 500px;
-  background: rgba(255, 255, 255, 0.4); /* Heavily transparent */
+  background: rgba(255, 255, 255, 0.4); 
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-radius: 14px;
@@ -267,7 +282,7 @@ details p { margin: 8px 0 0; color: var(--muted); }
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--ink); /* Darkened for readability on transparent bg */
+  color: var(--ink);
 }
 
 .qtext {
@@ -288,7 +303,7 @@ details p { margin: 8px 0 0; color: var(--muted); }
   display: flex;
   align-items: center;
   gap: 10px;
-  background: rgba(255, 255, 255, 0.8); /* Slightly transparent options */
+  background: rgba(255, 255, 255, 0.8);
   border: 2px solid transparent;
   border-radius: 10px;
   padding: 8px 10px;
@@ -354,7 +369,7 @@ details p { margin: 8px 0 0; color: var(--muted); }
   to { opacity: 1; transform: translate(-50%, 0); }
 }
 
-/* --- NEW MOBILE HINT BUTTON --- */
+/* --- MOBILE HINT BUTTON --- */
 .mobile-hint-btn {
   position: absolute;
   right: 12px;
@@ -385,7 +400,7 @@ details p { margin: 8px 0 0; color: var(--muted); }
   transform: translateY(-50%) scale(0.95);
 }
 
-/* Pixel art coin recreation */
+/* Pixel art coin */
 .pixel-coin {
   position: relative;
   width: 48px;
@@ -425,7 +440,7 @@ details p { margin: 8px 0 0; color: var(--muted); }
   border: 2px solid #bf360c;
 }
 
-/* --- BSIT WATERMARK --- */
+/* --- WATERMARK --- */
 .watermark {
   position: absolute;
   bottom: 12px;
@@ -435,9 +450,9 @@ details p { margin: 8px 0 0; color: var(--muted); }
   font-weight: 800;
   font-size: 0.8rem;
   letter-spacing: 0.15em;
-  color: rgba(255, 255, 255, 0.4);
-  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
-  z-index: 5; /* Behind the question box */
+  color: rgba(255, 255, 255, 0.6);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+  z-index: 5;
   pointer-events: none;
   text-transform: uppercase;
 }
