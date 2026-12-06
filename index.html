@@ -2,14 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>Study Dash – BSIT SE - 1A</title>
   <meta name="claude:viewport-fit-sides" content="cover">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap">
   <link rel="stylesheet" href="style.css">
-  <!-- Import map so we can use bare 'three' specifiers -->
   <script type="importmap">
     {
       "imports": {
@@ -86,7 +85,7 @@
       <p class="hint">Keys: ← → change lane, ↑ jump, ↓ slide, 1-5 pick A-E. On a phone, swipe, or tap an answer to move to its lane. Press <strong>H</strong> to buy a hint (costs 3 coins).</p>
       <details>
         <summary>How questions are made</summary>
-        <p>StudyDash first extracts readable text from your files in the browser. It can make a basic local reviewer, and StudyDash AI can send that extracted text to OpenAI through the local server to create a more complete multiple-choice reviewer. AI generation requires your own API key and may incur API charges. Do not upload confidential material. Scanned/image-only PDFs may need OCR before their text can be used.</p>
+        <p>StudyDash first extracts readable text from your files in the browser. It can make a basic local reviewer, and StudyDash AI can send that extracted text to Google Gemini to create a more complete multiple-choice reviewer. AI generation requires your own API key and may incur API charges. Do not upload confidential material. Scanned/image-only PDFs may need OCR before their text can be used.</p>
       </details>
     </section>
 
@@ -104,7 +103,6 @@
         <div class="track"><i id="bar"></i></div>
       </div>
 
-      <!-- Mobile Hint Button -->
       <button type="button" id="mobileHint" class="mobile-hint-btn" disabled aria-label="Buy Hint">
         <div class="pixel-coin">
           <div class="px p1"></div><div class="px p2"></div><div class="px p3"></div>
@@ -132,7 +130,6 @@
       </div>
       <div id="hintToast" class="hint-toast" hidden>Not enough coins! You need 3 🪙</div>
       
-      <!-- Watermark -->
       <div class="watermark">BSIT Software Engineering</div>
     </section>
   </main>
