@@ -435,11 +435,9 @@ import * as THREE from 'three';
     setAIStatus('AI is examining all readable material and building questions. Please wait…', 'busy');
 
     try {
-      // ==========================================
-      // LAGAYAN NANG API KEY (BASTA STRESSING TO HAHAHAHAHA)
-      // ==========================================
-      var geminiKey = "AQ.Ab8RN6IGWsNaf04AdiWw189bSItg_1k9DqVZvX_neIEDrFQf0g"; 
-      var model = "gemini-3.5-flash-lite";
+      // IMPORTANT: Use your actual API key and a valid model here
+      var geminiKey = "YOUR_API_KEY_HERE"; 
+      var model = "gemini-1.5-flash";
 
       var combinedText = docs.map(function(d) { return "--- SOURCE: " + d.name + " ---\n" + d.text; }).join("\n\n");
       
@@ -690,7 +688,7 @@ import * as THREE from 'three';
     });
     $('qcard').hidden = false; paintOpts();
     setLane(G.lane);
-    updateMobileHintBtn(); // Update button state when question shows
+    updateMobileHintBtn();
   }
   function hideQ() { $('qcard').hidden = true; if (G) G.shown = null; updateMobileHintBtn(); }
   function paintOpts() { $('qopts').querySelectorAll('.opt').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-lane') === G.lane); }); }
@@ -700,7 +698,7 @@ import * as THREE from 'three';
     $('ha').textContent = 'Attempt ' + attempt;
     $('hcoins').textContent = '🪙 ' + coins;
     $('bar').style.width = (G.deck.length ? G.answered / G.deck.length * 100 : 0) + '%';
-    updateMobileHintBtn(); // Update button state on coin change
+    updateMobileHintBtn();
   }
   
   function updateMobileHintBtn() {
@@ -905,13 +903,14 @@ import * as THREE from 'three';
   $('start').addEventListener('click', function () {
     if (!QS.length) return;
     
-    var el = document.documentElement;
-    if (el.requestFullscreen) {
-      el.requestFullscreen().catch(function(err){ console.log("Fullscreen failed: ", err); });
-    } else if (el.webkitRequestFullscreen) { /* Safari */
-      el.webkitRequestFullscreen();
-    } else if (el.msRequestFullscreen) { /* IE11 */
-      el.msRequestFullscreen();
+    var stageEl = $('stage');
+    
+    if (stageEl.requestFullscreen) {
+      stageEl.requestFullscreen().catch(function(err){ console.log("Fullscreen failed: ", err); });
+    } else if (stageEl.webkitRequestFullscreen) { /* Safari */
+      stageEl.webkitRequestFullscreen();
+    } else if (stageEl.msRequestFullscreen) { /* IE11 */
+      stageEl.msRequestFullscreen();
     }
 
     $('setup').hidden = true; 
@@ -919,12 +918,11 @@ import * as THREE from 'three';
     
     setTimeout(function() {
         resize();
-    }, 100);
+    }, 300);
 
     attempt = 0; missed = new Set(); coins = 0;
     newRun(); running = true; last = performance.now();
     cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
-    stage.scrollIntoView({ block: 'start' });
   });
 
   /* ---------- 2D fallback ---------- */
@@ -1101,7 +1099,6 @@ import * as THREE from 'three';
       b.castShadow = b.receiveShadow = true; parent.add(b); return b;
     }
 
-    /* --- PROCEDURAL TEXTURES --- */
     var ANISO = renderer.capabilities.getMaxAnisotropy();
     function canvasTex(w, h, paint) {
       var c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -1119,7 +1116,6 @@ import * as THREE from 'three';
       }
     }
 
-    /* --- GROUND --- */
     var TRACK_FRONT = 24, TRACK_BACK = -220;
     var GROUND_LEN = TRACK_FRONT - TRACK_BACK, GROUND_MID = (TRACK_FRONT + TRACK_BACK) / 2;
     var groundTex = [];
@@ -1159,7 +1155,6 @@ import * as THREE from 'three';
       box(scene, 0.22, 0.22, GROUND_LEN, 0xd8d2c6, side * 5.82, -0.1, GROUND_MID);
     });
 
-    /* --- RAILWAY --- */
     var woodTex = canvasTex(256, 64, function (x, w, h) {
       x.fillStyle = '#6a4729'; x.fillRect(0, 0, w, h);
       for (var i = 0; i < 60; i++) {
@@ -1202,7 +1197,6 @@ import * as THREE from 'three';
       });
     });
 
-    /* --- BUILDINGS --- */
     var BAY = 1.2, FLOOR = 1.5;
     function facadeTex(st) {
       return canvasTex(512, 640, function (x, w, h) {
@@ -1337,7 +1331,6 @@ import * as THREE from 'three';
       row.forEach(function (r) { r.len = at; scroll.push(r); });
     });
 
-    /* --- STREET TREES & LAMPS --- */
     var leafGeo = new THREE.IcosahedronGeometry(0.8, 1), trunkGeo = new THREE.CylinderGeometry(0.12, 0.16, 1.3, 8);
     var lampMat = new THREE.MeshStandardMaterial({ color: 0xfff1b5, emissive: 0xffdd77, emissiveIntensity: 0.7 });
     [-1, 1].forEach(function (side) {
@@ -1356,7 +1349,6 @@ import * as THREE from 'three';
       }
     });
 
-    /* --- RUNNER --- */
     var player = new THREE.Group(), body = new THREE.Group();
     player.add(body); scene.add(player);
     var TEAL = 0x14a89a, NAVY = 0x25324d, SKIN = 0xc98d66, WHITE = 0xf4f6f8, LIME = 0xb6e34a, PLUM = 0x6d3fa0;
@@ -1394,7 +1386,6 @@ import * as THREE from 'three';
       shape(body, ball(0.035), NAVY, d * 0.1, 1.94, -0.275);
     });
 
-    /* --- GATES & TRAINS --- */
     function letter(ch, color) {
       var c = document.createElement('canvas'); c.width = c.height = 128;
       var x = c.getContext('2d'); x.fillStyle = '#' + color.toString(16).padStart(6, '0');
@@ -1478,7 +1469,6 @@ import * as THREE from 'three';
       scene.add(g); return g;
     }
 
-    /* --- SHINY 3D COINS --- */
     var coinCanvas = document.createElement('canvas'); coinCanvas.width = coinCanvas.height = 256;
     var cx = coinCanvas.getContext('2d');
     cx.fillStyle = '#f57c00'; cx.beginPath(); cx.arc(128, 128, 128, 0, 7); cx.fill();
@@ -1504,7 +1494,6 @@ import * as THREE from 'three';
     var coinEdgeMat = new THREE.MeshStandardMaterial({ color: 0xff8f00, metalness: 0.9, roughness: 0.2 });
     var coinMeshCache = new Map();
 
-    /* --- ANIMATION --- */
     var pose = {}, before = 0, wasAir = false, squash = 0;
     function ease(key, target, rate, dt) {
       if (pose[key] === undefined) pose[key] = target;
