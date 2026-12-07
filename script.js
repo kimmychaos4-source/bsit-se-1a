@@ -436,7 +436,7 @@ import * as THREE from 'three';
 
     try {
       // IMPORTANT: Use your actual API key and a valid model here
-      var geminiKey = "AQ.Ab8RN6Ku6cXzlHIdQxgVRAkXINkuV_nTayZQUGlUSl-eoqfAcA"; 
+      var geminiKey = "AQ.Ab8RN6Jzl892HjY4j_oFPz8atKdBq0mVuKpoJS-Gk9vxP9VNEw"; 
       var model = "gemini-3.5-flash-lite";
 
       var combinedText = docs.map(function(d) { return "--- SOURCE: " + d.name + " ---\n" + d.text; }).join("\n\n");
